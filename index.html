@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introduction to Perception — Exam Questions</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0f1a;
+    --surface: #131929;
+    --card: #1a2235;
+    --border: #253050;
+    --accent1: #4f8ef7;
+    --accent2: #7c5cbf;
+    --accent3: #3ecfb0;
+    --gold: #f4c542;
+    --text: #e8eaf0;
+    --muted: #8899bb;
+    --answer-bg: #0e1c10;
+    --answer-border: #2e5c35;
+    --answer-text: #7ee89a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    background: linear-gradient(135deg, #0b0f1a 0%, #111827 50%, #0b1420 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 56px 40px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(79,142,247,0.10) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent1);
+    border: 1px solid rgba(79,142,247,0.35);
+    border-radius: 20px;
+    padding: 5px 16px;
+    margin-bottom: 22px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+  .hero h1 span { color: var(--accent1); }
+  .hero p {
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 500px;
+    margin: 0 auto 28px;
+  }
+  .stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+
+  /* ── Layout ── */
+  .container { max-width: 900px; margin: 0 auto; padding: 48px 24px; }
+
+  /* ── Lecture block ── */
+  .lecture {
+    margin-bottom: 56px;
+    animation: fadeUp 0.5s ease both;
+  }
+  .lecture:nth-child(1) { animation-delay: 0.05s; }
+  .lecture:nth-child(2) { animation-delay: 0.10s; }
+  .lecture:nth-child(3) { animation-delay: 0.15s; }
+  .lecture:nth-child(4) { animation-delay: 0.20s; }
+  .lecture:nth-child(5) { animation-delay: 0.25s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .lecture-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .lecture-num {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: #fff;
+  }
+  .l1 .lecture-num { background: linear-gradient(135deg, #4f8ef7, #2563eb); }
+  .l2 .lecture-num { background: linear-gradient(135deg, #7c5cbf, #4f1d96); }
+  .l3 .lecture-num { background: linear-gradient(135deg, #3ecfb0, #0d9488); }
+  .l4 .lecture-num { background: linear-gradient(135deg, #f4c542, #d97706); }
+  .l5 .lecture-num { background: linear-gradient(135deg, #f87171, #b91c1c); }
+
+  .lecture-meta { flex: 1; }
+  .lecture-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.25;
+    margin-bottom: 5px;
+  }
+  .lecture-sub { font-size: 13px; color: var(--muted); }
+
+  /* ── Question card ── */
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 14px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .q-card:hover { border-color: #3a5080; }
+
+  .q-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px 20px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .q-num {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+    background: rgba(79,142,247,0.12);
+    color: var(--accent1);
+    margin-top: 1px;
+  }
+  .l2 .q-num { background: rgba(124,92,191,0.15); color: #a78bfa; }
+  .l3 .q-num { background: rgba(62,207,176,0.12); color: var(--accent3); }
+  .l4 .q-num { background: rgba(244,197,66,0.12); color: var(--gold); }
+  .l5 .q-num { background: rgba(248,113,113,0.12); color: #f87171; }
+
+  .q-text {
+    flex: 1;
+    font-size: 14.5px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--text);
+  }
+  .q-toggle {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: var(--muted);
+    transition: all 0.2s;
+    margin-top: 1px;
+  }
+  .q-card.open .q-toggle {
+    background: rgba(79,142,247,0.15);
+    border-color: var(--accent1);
+    color: var(--accent1);
+    transform: rotate(45deg);
+  }
+
+  .q-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.3s ease;
+  }
+  .q-card.open .q-answer { max-height: 500px; }
+
+  .q-answer-inner {
+    margin: 0 20px 18px 62px;
+    padding: 14px 16px;
+    background: var(--answer-bg);
+    border: 1px solid var(--answer-border);
+    border-radius: 10px;
+    font-size: 13.5px;
+    color: var(--answer-text);
+    line-height: 1.65;
+  }
+  .q-answer-inner strong { color: #a7f3c0; font-weight: 500; }
+
+  /* ── Print ── */
+  .print-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 auto 32px;
+    padding: 11px 26px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: fit-content;
+  }
+  .print-btn:hover { border-color: var(--accent1); color: var(--accent1); }
+
+  @media print {
+    body { background: #fff; color: #111; }
+    .hero { background: #f0f4ff; border-bottom: 2px solid #ccc; }
+    .hero h1 { color: #111; }
+    .hero h1 span { color: #2563eb; }
+    .hero-tag, .hero p, .stats { display: none; }
+    .q-card { border: 1px solid #ccc; break-inside: avoid; }
+    .q-toggle, .print-btn { display: none; }
+    .q-answer { max-height: none !important; }
+    .q-answer-inner { background: #f0fdf4; border-color: #86efac; color: #166534; }
+    .lecture-num { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-tag">Study Guide</div>
+  <h1>Introduction to <span>Perception</span></h1>
+  <p>Prof. Osama Abdel Raouf — 50 Key Exam Questions across 5 Lectures</p>
+  <div class="stats">
+    <div class="stat"><div class="stat-num">5</div><div class="stat-label">Lectures</div></div>
+    <div class="stat"><div class="stat-num">50</div><div class="stat-label">Questions</div></div>
+    <div class="stat"><div class="stat-num">10</div><div class="stat-label">Per Lecture</div></div>
+  </div>
+</div>
+
+<div class="container">
+  <button class="print-btn" onclick="window.print()">🖨 Print / Save as PDF</button>
+
+  <!-- ═══════════════════════════ LECTURE 1 ═══════════════════════════ -->
+  <div class="lecture l1">
+    <div class="lecture-header">
+      <div class="lecture-num">L1</div>
+      <div class="lecture-meta">
+        <div class="lecture-title">Introduction to Perception — Course Overview</div>
+        <div class="lecture-sub">Perception definition · Human vs. AI · History & evolution of perceptual systems</div>
+      </div>
+    </div>
+
+    <!-- Q1 -->
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">1</div>
+        <div class="q-text">Define <em>perception</em> in the context of this course and state the two main components it involves.</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          Perception is the process by which sentient beings <strong>interpret and organize sensory information</strong> to understand their environment. It involves <strong>(1) acquisition & selection</strong> of sensory data and <strong>(2) interpretation & organization</strong> of that data into a meaningful experience.
+        </div>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">2</div>
+        <div class="q-text">What are the five special senses and the general senses (somatosensation) in humans?</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          The five special senses are <strong>olfaction (smell), gustation (taste), equilibrium (balance), vision, and hearing</strong>. General senses (somatosensation) detect <strong>temperature, pain, pressure, and vibration</strong>.
+        </div>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">3</div>
+        <div class="q-text">What is meant by "multisensory integration" and why is it challenging for AI compared to humans?</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          Multisensory integration is the brain's ability to <strong>seamlessly combine information from multiple senses</strong> into a unified percept. For AI, it is challenging because most systems are <strong>designed to process one modality at a time</strong>, and creating unified cross-modal perception requires complex additional algorithms.
+        </div>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">4</div>
+        <div class="q-text">List the five roles of perception in AI systems as covered in Week 1.</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          <strong>(1)</strong> Environmental Interaction, <strong>(2)</strong> Data Interpretation, <strong>(3)</strong> Decision Making, <strong>(4)</strong> Human-Like Understanding, and <strong>(5)</strong> Improved Interaction with users.
+        </div>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">5</div>
+        <div class="q-text">How does perception in AI differ fundamentally from perception in humans in terms of mechanism?</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          Humans process stimuli through <strong>sensory organs → neural signals → brain</strong> in an integrated, multidimensional way. AI uses <strong>sensors and input devices → algorithms</strong>, which is a more linear and segmented approach with no innate cross-modal integration.
+        </div>
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">6</div>
+        <div class="q-text">What is the key difference between human and AI perception regarding <em>learning and adaptation</em>?</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          Humans are highly adaptive and can generalize from any experience. AI learning is <strong>confined to patterns in training data</strong> and the specific tasks it was designed for, making it <strong>less versatile with novel inputs</strong>.
+        </div>
+      </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">7</div>
+        <div class="q-text">What is the key statement about perception's role as a "bridge" in AI systems?</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          "Perception is the bridge between <strong>raw data and actionable intelligence</strong> in AI." It enables machines not just to collect information but also to interpret and act upon it.
+        </div>
+      </div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">8</div>
+        <div class="q-text">Give two examples of AI applications that demonstrate <em>autonomy</em> enabled by robust perception.</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          <strong>Autonomous vehicles</strong> (detecting and avoiding obstacles) and <strong>robots</strong> (grasping objects, navigating spaces) both require robust perception for independent operation.
+        </div>
+      </div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">9</div>
+        <div class="q-text">How does <em>contextual understanding</em> differ between humans and AI systems?</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          Humans integrate <strong>memory, emotion, and cognition</strong> to understand the significance of sensory inputs. AI systems <strong>struggle with ambiguity and subtleties</strong>; their context-awareness is limited compared to effortless human navigation.
+        </div>
+      </div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">10</div>
+        <div class="q-text">Why is creativity considered a distinguishing factor between human and AI perception?</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          Humans can use sensory experience as a basis for <strong>genuine imagination and out-of-the-box thinking</strong>. AI outputs (e.g., generative art) are <strong>based on learned patterns</strong> rather than true creativity.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ LECTURE 2 ═══════════════════════════ -->
+  <div class="lecture l2">
+    <div class="lecture-header">
+      <div class="lecture-num">L2</div>
+      <div class="lecture-meta">
+        <div class="lecture-title">Human vs. AI Perception — Sensory Simulation</div>
+        <div class="lecture-sub">Sensory processes · AI sensory simulation · Comparing human & AI perception</div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">1</div>
+        <div class="q-text">What is a <em>sensory receptor's receptive field</em> and how does it differ across the senses?</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          A receptive field is <strong>the region in space in which a given receptor can respond to a stimulus</strong>. Touch requires direct contact; hearing works at moderate distances; vision can detect stimuli from <strong>enormous distances</strong> (e.g., starlight).
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">2</div>
+        <div class="q-text">What is the first step in human sensation and what types of stimuli trigger it?</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          The first step is <strong>reception</strong> — the activation of sensory receptors. Stimuli include <strong>mechanical stimuli</strong> (bending, squishing), <strong>chemicals</strong>, and <strong>temperature</strong>.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">3</div>
+        <div class="q-text">How do AI systems simulate <em>vision</em>? Name the key algorithm family used.</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          AI uses <strong>cameras and image sensors</strong> to capture light, then processes the images with <strong>Convolutional Neural Networks (CNNs)</strong> for object detection, pattern recognition, and image classification.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">4</div>
+        <div class="q-text">Describe how AI simulates <em>hearing</em> including the two main processing techniques.</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          Microphones capture sound waves, converting them to digital signals. Processing uses <strong>(1) signal processing</strong> (filtering, enhancing quality) and <strong>(2) Automatic Speech Recognition (ASR)</strong> to convert speech to text.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">5</div>
+        <div class="q-text">Why is simulating <em>smell and taste</em> harder for AI than simulating vision or hearing?</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          Because smell and taste are <strong>chemical senses</strong>, not easily captured by physical sensors like cameras or microphones. AI must use <strong>electronic noses/tongues with chemical sensors</strong>, which are far less mature technologies.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">6</div>
+        <div class="q-text">What is <em>tactile sensing</em> in AI and why is it important in robotics?</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          Tactile sensors detect <strong>pressure, texture, and temperature</strong>. In robotics, this is essential for tasks requiring <strong>precision and care</strong>, such as picking up fragile objects or performing surgery.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">7</div>
+        <div class="q-text">What are the four steps of <em>data interpretation</em> in AI perception?</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          <strong>(1)</strong> Assemble the information needed, <strong>(2)</strong> Develop findings, <strong>(3)</strong> Develop conclusions, <strong>(4)</strong> Develop recommendations.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">8</div>
+        <div class="q-text">Explain the role of <em>machine learning and deep learning</em> in AI's ability to perceive and adapt.</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          AI uses ML to <strong>identify patterns, learn from sensory data, and improve over time</strong>. Deep learning uses <strong>layered neural networks</strong> to handle complex perception tasks such as speech or image recognition.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">9</div>
+        <div class="q-text">What key phrase captures the fundamental difference between how machines and humans process information?</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          <strong>"Machines work with patterns, while humans work with their nervous system."</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">10</div>
+        <div class="q-text">What major gap between human and AI perception remains the biggest challenge for the field?</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          The significant gap in <strong>adaptability, integration of multiple senses, and depth of contextual understanding</strong> — the ability to truly replicate the nuanced, integrated way humans perceive the world.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ LECTURE 3 ═══════════════════════════ -->
+  <div class="lecture l3">
+    <div class="lecture-header">
+      <div class="lecture-num">L3</div>
+      <div class="lecture-meta">
+        <div class="lecture-title">Vision Systems in AI</div>
+        <div class="lecture-sub">Computer vision techniques · CNNs · Object detection · State of the art</div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">1</div>
+        <div class="q-text">What is <em>image preprocessing</em> and name three common preprocessing operations.</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          Preprocessing improves image quality before analysis. Common operations: <strong>resizing</strong>, <strong>normalization</strong> (scaling pixel values), and <strong>augmentation</strong> (modifying images to diversify training data).
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">2</div>
+        <div class="q-text">What are <em>Convolutional Neural Networks (CNNs)</em> and why are they especially powerful for vision?</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          CNNs are deep neural networks that <strong>automate feature extraction</strong> using convolutional layers with filters. They capture <strong>spatial hierarchies</strong> of features (from simple edges to complex objects), making them ideal for image analysis.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">3</div>
+        <div class="q-text">Name three object detection algorithms and explain in one sentence what they do.</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          <strong>R-CNN</strong> (Region-based CNN), <strong>YOLO</strong> (You Only Look Once), and <strong>SSD</strong> (Single Shot MultiBox Detector) — all identify and <strong>locate multiple objects within a single image</strong> in real time or near-real time.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">4</div>
+        <div class="q-text">What is <em>semantic segmentation</em> and give one practical application where it is critical.</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          Semantic segmentation divides an image into parts and <strong>labels each part by object category</strong>. Critical for <strong>autonomous vehicles</strong> that must distinguish road, pedestrian, and obstacle pixels to navigate safely.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">5</div>
+        <div class="q-text">How is <em>depth perception</em> achieved in AI vision systems?</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          Through <strong>stereo vision</strong> (two cameras simulating binocular vision) and <strong>depth sensing</strong> (sensors measuring time for light to return — e.g., LIDAR), allowing AI to interpret the 3D structure of the environment.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">6</div>
+        <div class="q-text">What is <em>transfer learning</em> and what advantage does it provide in computer vision?</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          Reusing a model trained for one task as the starting point for another. It <strong>significantly reduces the time and data</strong> required to train new visual recognition models by leveraging pretrained knowledge.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">7</div>
+        <div class="q-text">How does <em>generative AI</em> benefit computer vision training pipelines?</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          It generates <strong>synthetic training data</strong> (cheaper, privacy-safe) and can <strong>auto-label training data</strong> much faster than manual human labeling, accelerating development of vision systems.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">8</div>
+        <div class="q-text">What is <em>edge computing</em> in computer vision and why is it beneficial?</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          Processing visual data <strong>on the capturing device itself</strong> (not in the cloud). Benefits: <strong>reduced bandwidth costs</strong> and <strong>near real-time processing</strong> — critical for autonomous vehicles and security systems.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">9</div>
+        <div class="q-text">Describe two applications of computer vision in <em>healthcare</em>.</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          <strong>(1)</strong> Analyzing medical scans to <strong>identify and diagnose diseases</strong> (e.g., distinguishing cancerous from healthy tissue). <strong>(2)</strong> Monitoring surgical procedures, such as <strong>tracking surgical instrument locations</strong> to prevent them from being left inside patients.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">10</div>
+        <div class="q-text">What is the ethical concern regarding facial recognition algorithms and bias?</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          Facial recognition algorithms are often <strong>less effective at identifying people with dark skin</strong>, increasing error rates when used for surveillance or law enforcement — raising serious concerns about <strong>fairness and discrimination</strong>.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ LECTURE 4 ═══════════════════════════ -->
+  <div class="lecture l4">
+    <div class="lecture-header">
+      <div class="lecture-num">L4</div>
+      <div class="lecture-meta">
+        <div class="lecture-title">Auditory & Tactile Perception in AI</div>
+        <div class="lecture-sub">Sound processing · MFCCs · RNN · Haptic technologies</div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">1</div>
+        <div class="q-text">What is <em>sound wave digitization</em> and what does it produce?</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          Microphones capture sound waves; the signal is <strong>sampled at time intervals</strong> to create a series of numerical values representing the wave's <strong>amplitude</strong> — a digital representation computers can process.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">2</div>
+        <div class="q-text">What are <em>MFCCs</em> and why are they important in auditory AI?</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          Mel-Frequency Cepstral Coefficients are a feature representation that <strong>closely mimics the human ear's response to sound</strong>. They are <strong>widely used in speech and music recognition</strong> because they capture perceptually relevant characteristics of audio.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">3</div>
+        <div class="q-text">Name three types of spectral and temporal audio features extracted before model training.</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          <strong>Spectral features</strong>: frequency (pitch), amplitude (loudness), spectral centroid (brightness). <strong>Temporal features</strong>: rhythm and changes in amplitude over time.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">4</div>
+        <div class="q-text">Why is an <em>RNN</em> (not CNN) preferred for auditory machine learning tasks?</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          Because audio is a <strong>temporal sequence</strong>. RNNs have memory that allows them to model <strong>dependencies across time steps</strong>, making them ideal for speech and music where context over time matters.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">5</div>
+        <div class="q-text">What is <em>vibration feedback</em> in tactile AI and give two examples of devices that use it.</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          Creating a sense of touch through vibration at different intensities and patterns. Examples: <strong>gaming controllers</strong> and <strong>smartphones</strong>.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">6</div>
+        <div class="q-text">What is <em>force feedback</em> in haptics and in what domains is it commonly applied?</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          Force feedback physically resists user movements to simulate weight or resistance. Applied in <strong>virtual reality, surgical training simulators, and industrial exoskeletons</strong>.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">7</div>
+        <div class="q-text">Explain <em>electrotactile stimulation</em> and what TENS stands for in this context.</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          Electrotactile stimulation uses <strong>controlled electrical impulses to stimulate skin nerve endings</strong>, creating sensations of touch or pressure. <strong>TENS (Transcutaneous Electrical Nerve Stimulation)</strong> originally used for pain relief, adapted for tactile simulation.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">8</div>
+        <div class="q-text">What is <em>ultrasonic haptics</em> and what makes it unique compared to other tactile methods?</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          Uses <strong>airborne ultrasound waves</strong> to create tactile sensations on the skin <strong>without any direct physical contact</strong> — suitable for interactive displays where users touch "floating" virtual buttons.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">9</div>
+        <div class="q-text">What is <em>artificial skin</em> in soft robotics and what capability does it give robots?</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          Flexible, skin-like materials incorporating <strong>sensors and actuators</strong> that give robots a sense of touch, enabling <strong>more delicate and nuanced interactions</strong> with objects — used in prosthetics and medical simulation.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">10</div>
+        <div class="q-text">How does <em>AR/VR integration</em> enhance tactile perception in AI systems?</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          <strong>Spatial computing</strong> combines haptic feedback with AR/VR to let users interact with virtual objects as if they were real, <strong>enhancing immersion and the sense of presence</strong> in virtual environments.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ LECTURE 6 ═══════════════════════════ -->
+  <div class="lecture l5">
+    <div class="lecture-header">
+      <div class="lecture-num">L6</div>
+      <div class="lecture-meta">
+        <div class="lecture-title">Perception to Action</div>
+        <div class="lecture-sub">Perception-action cycle · Grid-space world · Production systems · Learning</div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">1</div>
+        <div class="q-text">Define the <em>perception-action cycle</em> and describe its feedback loop.</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          Organisms <strong>gather environmental information (perception)</strong> then <strong>manipulate their environment (action)</strong>. The action <strong>changes perception</strong>, which leads to a new action — forming a continuous cycle.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">2</div>
+        <div class="q-text">What is an <em>internal state</em> in the perception-action framework and what does it enable?</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          An internal state changes based on the <strong>success of previous perception-action cycles</strong>. It is the mechanism of <strong>learning</strong> — enabling an organism or agent to improve behavior over time.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">3</div>
+        <div class="q-text">Describe <em>grid-space world</em>: what is it and what are the basic rules?</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          A simplified model of the real world. Rules: cells are <strong>empty or contain objects/agents</strong>; agents are confined to the floor and <strong>move cell to cell</strong>; a robot can sense whether neighboring cells are empty or not.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">4</div>
+        <div class="q-text">What are the four possible actions available to the robot in grid-space world?</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          <strong>North</strong> (one cell up), <strong>East</strong> (one cell right), <strong>South</strong> (one cell down), <strong>West</strong> (one cell left).
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">5</div>
+        <div class="q-text">What is a <em>feature vector</em> in the immediate perception-action model and why is it useful?</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          A feature vector X is extracted from raw sensory input through <strong>perceptual processing</strong>. It is useful because: (1) <strong>multiple action functions</strong> can receive the same feature vector, and (2) it allows adding an <strong>internal state for memory and learning</strong>.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">6</div>
+        <div class="q-text">Define the four features x1–x4 used by the boundary-following robot.</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          Each feature xi = <strong>1 if at least one of a specific set of shaded neighboring cells is not free</strong>, and 0 otherwise. Together x1–x4 represent obstacles on four sides of the robot, enabling it to determine which direction to move.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">7</div>
+        <div class="q-text">What task is the boundary-following robot designed to accomplish?</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          To <strong>find a cell next to a boundary or object and then follow that boundary forever</strong> — a simple but classic navigation behavior.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">8</div>
+        <div class="q-text">What is a <em>Production System</em> and what is its structure?</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          A standardized way to represent action functions as an <strong>ordered list of production rules</strong>, each in the form <strong>condition → action</strong>. The system executes the action of the <strong>first rule whose condition evaluates to 1</strong>.
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">9</div>
+        <div class="q-text">Write the production system rules for the boundary-following robot in Boolean notation.</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          <strong>x̄₄·x₁ → north</strong><br>
+          <strong>x̄₃·x₄ → west</strong><br>
+          <strong>x̄₂·x₃ → south</strong><br>
+          <strong>x̄₁·x₂ → east</strong><br>
+          <strong>1 → north</strong> (default if no obstacle detected)
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header" onclick="toggle(this)">
+        <div class="q-num">10</div>
+        <div class="q-text">What are the two fundamental things organisms must do to survive according to this lecture?</div>
+        <div class="q-toggle">+</div>
+      </div>
+      <div class="q-answer">
+        <div class="q-answer-inner">
+          <strong>(1) Gather information about their environment (perception)</strong> and <strong>(2) Manipulate their environment in a way that is advantageous to them (action)</strong>.
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<script>
+function toggle(header) {
+  const card = header.closest('.q-card');
+  card.classList.toggle('open');
+}
+</script>
+</body>
+</html>
